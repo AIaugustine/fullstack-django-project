@@ -1,0 +1,216 @@
+{% extends "main/base.html" %} {% load static %} {% block title %}
+{{property.title }} | DesAlright{% endblock %} {% block extra_css %}
+<style>
+  .detail-hero {
+    padding: 4.5rem 0 1.5rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%);
+  }
+
+  .detail-card {
+    background: #fff;
+    border-radius: 1.35rem;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .property-image {
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+
+  .price-pill {
+    display: inline-block;
+    background: #2eca6a;
+    color: #fff;
+    font-weight: 800;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+  }
+
+  .rating-stars {
+    color: #f5b301;
+    font-size: 1.05rem;
+  }
+
+  .review-card {
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 1rem;
+    padding: 1rem;
+    background: #fff;
+  }
+
+  .section-soft {
+    background: #f8faf9;
+  }
+</style>
+{% endblock %} {% block content %}
+<section class="detail-hero">
+  <div class="container">
+    <p class="hero-kicker reveal">Property Details</p>
+    <h1 class="page-title reveal">{{ property.title }}</h1>
+    <p class="page-text reveal">
+      {{ property.address|default:"No address provided yet." }}
+    </p>
+  </div>
+</section>
+
+<div class="breadcrumb-bar">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a href="{% url 'main:home' %}">Home</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="{% url 'properties:property_list' %}">Properties</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ property.title }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-spacing">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="detail-card p-3 p-lg-4 reveal">
+          {% if property.image %}
+          <img
+            src="{{ property.image.url }}"
+            alt="{{ property.title }}"
+            class="property-image" />
+          {% else %}
+          <img
+            src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80"
+            alt="{{ property.title }}"
+            class="property-image" />
+          {% endif %}
+
+          <div class="mt-4">
+            <span class="price-pill">₦{{ property.price|floatformat:0 }}</span>
+
+            <h2 class="section-title mt-3 mb-2">{{ property.title }}</h2>
+
+<p class="text-muted mb-3">
+  Listed by
+  {% with full_name=property.owner.user.get_full_name %}
+    {% if full_name %}
+      {{ full_name }}
+    {% else %}
+      {{ property.owner.user.username }}
+    {% endif %}
+  {% endwith %}
+</p>
+          </div>
+        </div>
+
+        <div class="detail-card p-4 mt-4 reveal">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+              <h3 class="h4 mb-1">Leave a review</h3>
+              <p class="text-muted mb-0">
+                Share your experience with this property.
+              </p>
+            </div>
+
+            <div class="text-lg-end">
+              <div class="rating-stars mb-1">
+                {% for i in "12345"|make_list %} {% if forloop.counter <= average_rating_stars %}
+                <i class="bi bi-star-fill"></i>
+                {% else %}
+                <i class="bi bi-star"></i>
+                {% endif %} {% endfor %}
+              </div>
+              <small class="text-muted">
+                {{ average_rating }} / 5 • {{ review_count }} review{{ review_count|pluralize }}
+              </small>
+            </div>
+          </div>
+
+          {% if user.is_authenticated %}
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Rating</label>
+              {{ form.rating }} {% if form.rating.errors %}
+              <div class="text-danger small mt-1">{{ form.rating.errors }}</div>
+              {% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Review</label>
+              {{ form.comment }} {% if form.comment.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.comment.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-success rounded-pill px-4 fw-bold">
+              Save Review
+            </button>
+          </form>
+          {% else %}
+          <div class="alert alert-light border mb-0">
+            <a
+              href="{% url 'accounts:login' %}?next={% url 'properties:property_detail' property.id %}">
+              Log in
+            </a>
+            to leave a review.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="detail-card p-4 reveal section-soft">
+          <h3 class="h4 mb-4">Public reviews</h3>
+
+          {% for review in reviews %}
+          <div class="review-card mb-3">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+              <div>
+<strong>
+  {% with full_name=review.user.get_full_name %}
+    {% if full_name %}
+      {{ full_name }}
+    {% else %}
+      {{ review.user.username }}
+    {% endif %}
+  {% endwith %}
+</strong>
+                <div class="rating-stars mt-1">
+                  {% for i in "12345"|make_list %} {% if forloop.counter <= review.rating %}
+                  <i class="bi bi-star-fill"></i>
+                  {% else %}
+                  <i class="bi bi-star"></i>
+                  {% endif %} {% endfor %}
+                </div>
+              </div>
+              <small class="text-muted"
+                >{{ review.created_at|date:"M d, Y" }}</small
+              >
+            </div>
+
+            <p class="mb-0 mt-3">{{ review.comment }}</p>
+          </div>
+          {% empty %}
+          <div class="alert alert-light border mb-0">
+            No reviews yet. Be the first to leave one.
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

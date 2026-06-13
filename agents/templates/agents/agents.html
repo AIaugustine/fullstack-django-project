@@ -1,0 +1,255 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Agents | DesAlright{% endblock %}
+
+{% block extra_css %}
+<style>
+  .page-hero {
+    padding: 4.5rem 0 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%);
+  }
+
+  .page-hero .page-title {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-hero .page-text {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #64748b;
+    line-height: 1.8;
+  }
+
+  .breadcrumb-bar {
+    background: #f5f5f5;
+    border-top: 1px solid rgba(15, 23, 42, 0.05);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    padding: 0.9rem 0;
+    font-size: 0.95rem;
+  }
+
+  .breadcrumb-bar .breadcrumb {
+    margin-bottom: 0;
+    background: transparent;
+  }
+
+  .breadcrumb-bar .breadcrumb-item a {
+    color: #2eca6a;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .breadcrumb-bar .breadcrumb-item.active {
+    color: #334155;
+  }
+
+  .agent-container {
+    position: relative;
+    padding-bottom: 80px;
+  }
+
+  .agent-image {
+    height: 360px;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+  }
+
+  .agent-info {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 85%;
+    background: #fff;
+    padding: 1.1rem 1.2rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    z-index: 2;
+  }
+
+  .agent-info h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+    color: #0f172a;
+  }
+
+  .agent-info > p.mb-2 {
+    color: #64748b;
+    font-weight: 500;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .agent-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.45rem;
+    color: #334155;
+    font-size: 0.98rem;
+  }
+
+  .agent-detail i {
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  .agent-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .agent-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid rgba(25, 135, 84, 0.18);
+    color: var(--green);
+    transition: all 0.25s ease;
+    text-decoration: none;
+    background: #fff;
+  }
+
+  .agent-links a:hover {
+    background: var(--green);
+    color: #fff;
+    transform: translateY(-3px);
+    border-color: var(--green);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="hero-kicker reveal">Our Team</p>
+    <h1 class="page-title reveal">Meet Our Agents</h1>
+    <p class="page-text reveal">
+      Meet the trusted professionals who guide buyers, sellers, and investors
+      through every step of the property journey with care, speed, and expert
+      market insight.
+    </p>
+  </div>
+</section>
+
+<div class="breadcrumb-bar">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a href="{% url 'main:home' %}">Home</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">Agents</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-spacing">
+  <div class="container">
+    <div class="row justify-content-center mb-4 mb-lg-5">
+      <div class="col-lg-7 text-center reveal">
+        <h2 class="section-title">Our Agents</h2>
+        <p class="section-subtitle">
+          Friendly, responsive, and knowledgeable people ready to help you find
+          the right property.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="agent-container reveal">
+          <div
+            class="agent-image"style="background-image: url('{% static 'Images/jemi.png' %}');">
+          </div>
+
+          <div class="agent-info">
+            <h3>Jemi Okene</h3>
+            <p class="mb-2">Lead Agent</p>
+
+            <p class="agent-detail">
+              <i class="bi bi-telephone-fill"></i> +234 816 609 7691
+            </p>
+
+            <p class="agent-detail">
+              <i class="bi bi-envelope-fill"></i> andrewidokorealestate@gmail.com
+            </p>
+
+            <div class="agent-links">
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="agent-container reveal">
+          <div
+            class="agent-image"style="background-image: url('{% static 'Images/mama.png' %}');">
+          </div>
+
+          <div class="agent-info">
+            <h3>Mama Emy</h3>
+            <p class="mb-2">Asset Manager</p>
+
+            <p class="agent-detail">
+              <i class="bi bi-telephone-fill"></i> +234 816 609 7691
+            </p>
+
+            <p class="agent-detail">
+              <i class="bi bi-envelope-fill"></i> andrewidokorealestate@gmail.com
+            </p>
+
+            <div class="agent-links">
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="agent-container reveal">
+          <div
+            class="agent-image"style="background-image: url('{% static 'Images/miracle.png' %}');">
+          </div>
+
+          <div class="agent-info">
+            <h3>Miracle Okuku</h3>
+            <p class="mb-2">Investment Analyst</p>
+
+            <p class="agent-detail">
+              <i class="bi bi-telephone-fill"></i> +234 816 609 7691
+            </p>
+
+            <p class="agent-detail">
+              <i class="bi bi-envelope-fill"></i> andrewidokorealestate@gmail.com
+            </p>
+
+            <div class="agent-links">
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

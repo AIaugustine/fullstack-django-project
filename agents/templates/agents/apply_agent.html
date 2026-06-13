@@ -1,0 +1,170 @@
+{% extends "main/base.html" %} {% load static %} {% block title %}Apply to
+Become an Agent | EstatePro{% endblock %} {% block extra_css %}
+<style>
+  .auth-page {
+    padding: 4.5rem 0;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%);
+  }
+
+  .form-shell {
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+
+  .form-hero {
+    background:
+      linear-gradient(rgba(10, 25, 17, 0.72), rgba(10, 25, 17, 0.72)),
+      url("https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 3rem;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .form-hero h1 {
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .form-hero p {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+
+  .form-card {
+    padding: 3rem;
+  }
+
+  .form-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-subtitle {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 1.8rem;
+  }
+
+  .form-card label {
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-card input,
+  .form-card textarea {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 0.95rem;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+    background: #fff;
+  }
+
+  .form-card textarea {
+    min-height: 160px;
+    resize: vertical;
+  }
+
+  .form-card input:focus,
+  .form-card textarea:focus {
+    border-color: #2eca6a;
+    box-shadow: 0 0 0 0.2rem rgba(46, 202, 106, 0.15);
+  }
+
+  .submit-btn {
+    background: #2eca6a;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    padding: 0.95rem 1.35rem;
+    border-radius: 999px;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+
+  .submit-btn:hover {
+    background: #25b35a;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 991.98px) {
+    .form-hero {
+      min-height: 220px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .form-card {
+      padding: 2rem;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<section class="auth-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-10">
+        <div class="form-shell">
+          <div class="row g-0">
+            <div class="col-lg-5">
+              <div class="form-hero">
+                <p class="hero-kicker">Join the Team</p>
+                <h1>Apply to become an EstatePro agent.</h1>
+                <p>
+                  Submit your details and our team will review your application.
+                  Once approved, your account will be added to the Agents group
+                  and granted the right permissions.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="form-card">
+                <h2 class="form-title">Agent Application</h2>
+                <p class="form-subtitle">
+                  Tell us a little about yourself and why you would like to join
+                  the team.
+                </p>
+
+                <form method="POST" novalidate>
+                  {% csrf_token %} {% for field in form %}
+                  <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label"
+                      >{{ field.label }}</label
+                    >
+                    {{ field }} {% for error in field.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                  </div>
+                  {% endfor %}
+                  <button type="submit" class="submit-btn">
+                    Submit Application
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

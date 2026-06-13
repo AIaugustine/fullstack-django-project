@@ -1,0 +1,306 @@
+{% extends "main/base.html" %} {% load static %} {% block title %}About |
+DesAlright{% endblock %} {% block extra_css %}
+<style>
+  .page-hero {
+    padding: 4.5rem 0 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-text {
+    max-width: 780px;
+    margin: 0 auto;
+    color: #64748b;
+    line-height: 1.8;
+  }
+
+  .breadcrumb-bar {
+    background: #f5f5f5;
+    border-top: 1px solid rgba(15, 23, 42, 0.05);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    padding: 0.9rem 0;
+    font-size: 0.95rem;
+  }
+
+  .breadcrumb-bar .breadcrumb {
+    margin-bottom: 0;
+    background: transparent;
+  }
+
+  .breadcrumb-bar .breadcrumb-item a {
+    color: #2eca6a;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .breadcrumb-bar .breadcrumb-item.active {
+    color: #334155;
+  }
+
+  .about-text {
+    color: #64748b;
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+  }
+
+  .bento-grid {
+    display: grid;
+    gap: 15px;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 220px 220px;
+  }
+
+  .bento-large {
+    grid-row: span 2;
+  }
+
+  .bento-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s ease;
+  }
+
+  .bento-grid img:hover {
+    transform: scale(1.03);
+  }
+
+  .stats-section {
+    background: #fafafa;
+    padding: 70px 0;
+  }
+
+  .stat-card {
+    background: #fff;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+    height: 100%;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .stat-card i {
+    font-size: 3rem;
+    color: #2eca6a;
+    margin-bottom: 1rem;
+  }
+
+  .stat-card h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-card p {
+    margin: 0;
+    color: #777;
+  }
+
+  .workspace-section {
+    margin-bottom: 5rem;
+  }
+
+  .workspace-image {
+    width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  }
+
+  .workspace-tag {
+    display: inline-block;
+    background: rgba(46, 202, 106, 0.12);
+    color: #2eca6a;
+    padding: 0.6rem 1rem;
+    border-radius: 50px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .workspace-text {
+    color: #64748b;
+    line-height: 1.9;
+    margin-bottom: 1.3rem;
+  }
+
+  .page-cta .btn {
+    border-radius: 999px;
+    padding: 0.8rem 1.25rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 767px) {
+    .section-spacing {
+      padding: 4rem 0;
+    }
+
+    .bento-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+
+    .bento-large {
+      grid-row: auto;
+    }
+
+    .bento-grid img {
+      height: 280px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .page-text {
+      padding: 0 10px;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="hero-kicker reveal">About DesAlright</p>
+    <h1 class="page-title reveal">Who We Are</h1>
+    <p class="page-text reveal">
+      We connect people with ideal properties through transparency, quality
+      listings, and a straightforward experience that makes buying, renting, and
+      investing easier.
+    </p>
+  </div>
+</section>
+
+<div class="breadcrumb-bar">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a href="{% url 'main:home' %}">Home</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">About</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-spacing">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <h2 class="section-title">We Make Real Estate Clear</h2>
+        <p class="about-text">
+          At the core of our business is a simple mission: connect people with
+          their ideal properties through innovation and transparency. Founded by
+          a team of passionate real estate professionals, our platform
+          simplifies the search process from start to finish.
+        </p>
+        <p class="about-text">
+          We believe finding a home or investing in property should feel
+          empowering, not overwhelming. Every listing is curated to give our
+          users confidence, clarity, and peace of mind.
+        </p>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <div class="bento-grid">
+          <div class="bento-large">
+            <img
+              src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80"
+              alt="Modern building exterior" />
+          </div>
+
+          <div class="bento-small">
+            <img
+              src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80"
+              alt="Interior design space" />
+          </div>
+
+          <div class="bento-small">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+              alt="Luxury living room" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="stat-card reveal">
+          <i class="bi bi-emoji-smile"></i>
+          <h3>182</h3>
+          <p>Happy Clients</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="stat-card reveal">
+          <i class="bi bi-building-check"></i>
+          <h3>328</h3>
+          <p>Finished Projects</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="stat-card reveal">
+          <i class="bi bi-headset"></i>
+          <h3>1500</h3>
+          <p>Hours Of Support</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="stat-card reveal">
+          <i class="bi bi-people"></i>
+          <h3>12</h3>
+          <p>Hard Workers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="workspace-section section-spacing">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <img
+          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80"
+          class="workspace-image"
+          alt="Office workspace" />
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <span class="workspace-tag">OUR WORKSPACE</span>
+        <h2 class="section-title">An Office of World Class.</h2>
+        <p class="workspace-text">
+          Our physical and digital workspaces are designed to reflect a
+          transparent, agile, and forward-thinking way of working. We balance
+          focused analysis with collaboration so every client interaction feels
+          smooth and professional.
+        </p>
+        <p class="workspace-text">
+          By prioritizing a clean and efficient workspace, we keep our team
+          motivated and ready to deliver excellent service every day.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

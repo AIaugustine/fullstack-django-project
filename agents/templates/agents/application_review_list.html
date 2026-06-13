@@ -1,0 +1,197 @@
+{% extends "main/base.html" %} {% load static %} {% block title %}Agent
+Applications | DesAlright{% endblock %} {% block extra_css %}
+<style>
+  .page-hero {
+    padding: 4.5rem 0 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-text {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #64748b;
+    line-height: 1.8;
+  }
+
+  .review-card {
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    padding: 1.5rem;
+    height: 100%;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+  }
+
+  .review-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .status-pending {
+    background: rgba(255, 193, 7, 0.15);
+    color: #b58100;
+  }
+
+  .status-approved {
+    background: rgba(46, 202, 106, 0.14);
+    color: #157347;
+  }
+
+  .status-rejected {
+    background: rgba(220, 53, 69, 0.12);
+    color: #b02a37;
+  }
+
+  .review-meta {
+    color: #64748b;
+    font-size: 0.92rem;
+  }
+
+  .review-message {
+    color: #334155;
+    line-height: 1.8;
+  }
+
+  .action-btn {
+    border-radius: 999px;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+  }
+
+  .top-links .btn {
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 767px) {
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .page-text {
+      padding: 0 10px;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="hero-kicker reveal">Agent Approval Desk</p>
+    <h1 class="page-title reveal">Pending Applications</h1>
+    <p class="page-text reveal">
+      Review applications here, then approve or reject them without using the
+      admin site.
+    </p>
+
+    <div class="top-links reveal mt-4">
+      <a href="{% url 'main:home' %}" class="btn btn-outline-success me-2"
+        >Back to Home</a
+      >
+      <a href="{% url 'agents:apply_to_become_agent' %}" class="btn btn-success"
+        >Public Application Form</a
+      >
+    </div>
+  </div>
+</section>
+
+<section class="section-spacing">
+  <div class="container">
+    <div class="row g-4">
+      {% for application in applications %}
+      <div class="col-12 col-lg-6">
+        <article class="review-card reveal">
+          <div
+            class="d-flex justify-content-between align-items-start gap-3 mb-3">
+            <div>
+              <h3 class="h5 fw-bold mb-1 text-dark">
+                {{ application.full_name }}
+              </h3>
+              <p class="review-meta mb-0">
+                @{{ application.user.username }} · {{ application.phone }}
+              </p>
+            </div>
+
+            {% if application.status == "pending" %}
+            <span class="review-badge status-pending">Pending</span>
+            {% elif application.status == "approved" %}
+            <span class="review-badge status-approved">Approved</span>
+            {% else %}
+            <span class="review-badge status-rejected">Rejected</span>
+            {% endif %}
+          </div>
+
+          <p class="review-message mb-3">
+            {{ application.message|linebreaksbr }}
+          </p>
+
+          <div class="review-meta mb-3">
+            <div>
+              <strong>Submitted:</strong> {{ application.created_at|date:"M d, Y
+              H:i" }}
+            </div>
+            {% if application.reviewed_at %}
+            <div>
+              <strong>Reviewed:</strong> {{ application.reviewed_at|date:"M d, Y
+              H:i" }}
+            </div>
+            {% endif %} {% if application.reviewed_by %}
+            <div>
+              <strong>Reviewed by:</strong> {{ application.reviewed_by.username
+              }}
+            </div>
+            {% endif %}
+          </div>
+
+          {% if application.status == "pending" %}
+          <div class="d-flex gap-2 flex-wrap">
+            <form
+              method="post"
+              action="{% url 'agents:approve_application' application.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-success action-btn">
+                Approve
+              </button>
+            </form>
+
+            <form
+              method="post"
+              action="{% url 'agents:reject_application' application.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-danger action-btn">
+                Reject
+              </button>
+            </form>
+          </div>
+          {% endif %}
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="alert alert-light border text-center mb-0">
+          No applications found.
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

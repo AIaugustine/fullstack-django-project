@@ -1,0 +1,316 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block title %}Contact | DesAlright{% endblock %}
+
+{% block extra_css %}
+<style>
+  .page-hero {
+    padding: 4.5rem 0 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-text {
+    max-width: 780px;
+    margin: 0 auto;
+    color: #64748b;
+    line-height: 1.8;
+  }
+
+  .breadcrumb-bar {
+    background: #f5f5f5;
+    border-top: 1px solid rgba(15, 23, 42, 0.05);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    padding: 0.9rem 0;
+    font-size: 0.95rem;
+  }
+
+  .breadcrumb-bar .breadcrumb {
+    margin-bottom: 0;
+    background: transparent;
+  }
+
+  .breadcrumb-bar .breadcrumb-item a {
+    color: #2eca6a;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .breadcrumb-bar .breadcrumb-item.active {
+    color: #334155;
+  }
+
+  .map-container {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+  }
+
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .contact-card {
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(15, 23, 42, 0.04);
+    padding: 2rem;
+  }
+
+  .contact-card-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-card-text {
+    color: #64748b;
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+
+  .contact-info {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: #f8faf9;
+    border: 1px solid rgba(15, 23, 42, 0.04);
+  }
+
+  .contact-info-item i {
+    font-size: 1.3rem;
+    color: #2eca6a;
+    margin-top: 0.15rem;
+  }
+
+  .contact-info-item strong {
+    display: block;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+  }
+
+  .contact-info-item span {
+    color: #64748b;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.45rem;
+  }
+
+  .input-group-text {
+    background: #f8faf9;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    color: #2eca6a;
+    min-width: 48px;
+    justify-content: center;
+  }
+
+  .form-control {
+    min-height: 50px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 0.9rem;
+    padding: 0.85rem 1rem;
+    box-shadow: none;
+  }
+
+  .form-control:focus {
+    border-color: #2eca6a;
+    box-shadow: 0 0 0 0.2rem rgba(46, 202, 106, 0.15);
+  }
+
+  textarea.form-control {
+    min-height: 160px;
+    resize: vertical;
+  }
+
+  .btn-send {
+    background: #2eca6a;
+    color: #fff;
+    border: none;
+    padding: 0.95rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 700;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+
+  .btn-send:hover {
+    background: #25b35a;
+    transform: translateY(-2px);
+  }
+
+  .page-cta .btn {
+    border-radius: 999px;
+    padding: 0.8rem 1.25rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 767px) {
+    .section-spacing {
+      padding: 4rem 0;
+    }
+
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .page-text {
+      padding: 0 10px;
+    }
+
+    .map-container {
+      height: 320px;
+    }
+
+    .contact-card {
+      padding: 1.5rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="hero-kicker reveal">Get In Touch</p>
+    <h1 class="page-title reveal">Contact Us</h1>
+    <p class="page-text reveal">
+      Reach out for inquiries, property requests, or support. Our team is ready
+      to respond and guide you through your real estate journey.
+    </p>
+  </div>
+</section>
+
+<div class="breadcrumb-bar">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+          <a href="{% url 'main:home' %}">Home</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-spacing">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7 reveal">
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps?q=Veritas%20University%20Bwari%20Abuja&output=embed"
+            title="Map to Veritas University Bwari, Abuja"
+            loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="col-lg-5 reveal">
+        <div class="contact-card h-100">
+          <h2 class="contact-card-title">Send a Message</h2>
+          <p class="contact-card-text mb-4">
+            Fill out the form below and we will get back to you as soon as
+            possible.
+          </p>
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} mb-3">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <form method="post" action="{% url 'contact:contact' %}">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label" for="name">Name</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  class="form-control"
+                  placeholder="Your Name"
+                  required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="email">Email</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="Your Email"
+                  required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="subject">Subject</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-chat-left-text"></i></span>
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  class="form-control"
+                  placeholder="Subject"
+                  required />
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" for="message">Message</label>
+              <div class="input-group">
+                <span class="input-group-text align-items-start pt-3">
+                  <i class="bi bi-pencil-square"></i>
+                </span>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-control"
+                  placeholder="Your Message"
+                  required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-send">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

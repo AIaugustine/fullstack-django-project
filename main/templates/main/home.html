@@ -1,0 +1,330 @@
+{% extends "main/base.html" %} {% load static %} {% block title %}Home | DesAlright{% endblock %}
+{%block content %}
+<!-- HERO / PROPERTY CAROUSEL -->
+<header id="home" class="hero-section">
+  <div
+    id="propertyCarousel"
+    class="carousel slide carousel-fade"
+    data-bs-ride="carousel"
+    data-bs-interval="4500">
+    <div class="carousel-indicators">
+      <button
+        type="button"
+        data-bs-target="#propertyCarousel"
+        data-bs-slide-to="0"
+        class="active"
+        aria-current="true"
+        aria-label="Slide 1"></button>
+      <button
+        type="button"
+        data-bs-target="#propertyCarousel"
+        data-bs-slide-to="1"
+        aria-label="Slide 2"></button>
+      <button
+        type="button"
+        data-bs-target="#propertyCarousel"
+        data-bs-slide-to="2"
+        aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div
+        class="carousel-item active hero-slide"
+        style="
+          background-image:
+            linear-gradient(rgba(10, 25, 17, 0.45), rgba(10, 25, 17, 0.45)),
+            url(&quot;https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80&quot;);
+        ">
+        <div class="container h-100">
+          <div class="row align-items-center h-100">
+            <div class="col-lg-6 hero-copy reveal">
+              <p class="hero-kicker">Luxury Villa</p>
+              <h1 class="hero-title">
+                A modern family home with serene city views.
+              </h1>
+              <p class="hero-text">
+                5-bedroom duplex with premium finishes, landscaped grounds, and
+                an open-plan living experience designed for comfort in Asokoro,
+                FCT.
+              </p>
+              <a href="#properties" class="btn price-pill">₦240,000,000</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="carousel-item hero-slide"
+        style="
+          background-image:
+            linear-gradient(rgba(10, 25, 17, 0.45), rgba(10, 25, 17, 0.45)),
+            url(&quot;https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80&quot;);
+        ">
+        <div class="container h-100">
+          <div class="row align-items-center h-100">
+            <div class="col-lg-6 hero-copy reveal">
+              <p class="hero-kicker">Penthouse Living</p>
+              <h1 class="hero-title">
+                Luxury 6-bedroom semi-detached bungalow.
+              </h1>
+              <p class="hero-text">
+                A refined living experience with Japandi architecture, generous
+                terraces, and top-tier amenities.
+              </p>
+              <a href="#properties" class="btn price-pill">₦180,000,000</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="carousel-item hero-slide"
+        style="
+          background-image:
+            linear-gradient(rgba(10, 25, 17, 0.45), rgba(10, 25, 17, 0.45)),
+            url(&quot;https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80&quot;);
+        ">
+        <div class="container h-100">
+          <div class="row align-items-center h-100">
+            <div class="col-lg-6 hero-copy reveal">
+              <p class="hero-kicker">Urban Residence</p>
+              <h1 class="hero-title">
+                State of the art designs and a warm welcome.
+              </h1>
+              <p class="hero-text">
+                Perfect for professionals and families seeking a tasteful home
+                close to the heartbeat of the city.
+              </p>
+              <a href="#properties" class="btn price-pill">₦135,000,000</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="carousel-control-prev"
+      type="button"
+      data-bs-target="#propertyCarousel"
+      data-bs-slide="prev"
+      aria-label="Previous slide">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button
+      class="carousel-control-next"
+      type="button"
+      data-bs-target="#propertyCarousel"
+      data-bs-slide="next"
+      aria-label="Next slide">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</header>
+
+<!-- SERVICES / FEATURES GRID -->
+<section id="services" class="section-spacing bg-soft">
+  <div class="container">
+    <div class="row justify-content-center mb-4 mb-lg-5">
+      <div class="col-lg-7 text-center reveal">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">
+          We simplify real estate in Africa. Whether you are buying, renting,
+          investing, or selling, our comprehensive suite of services—backed by
+          expert market analysis—helps you move forward with confidence.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="bi bi-house-door-fill"></i></div>
+          <h3>Home Sales</h3>
+          <p>
+            Sell your property faster and at the highest market value with our
+            targeted marketing strategies.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="bi bi-building-fill"></i></div>
+          <h3>Property Management</h3>
+          <p>
+            Our dedicated team takes care of everything from tenant screening
+            and rent collection to 24/7 maintenance tracking and tenant
+            relations so you don't have to.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="bi bi-key-fill"></i></div>
+          <h3>Rentals</h3>
+          <p>
+            We help tenants find the perfect place to live and we assist
+            landlords find the ideal tenant for your property. We match verified
+            renters with quality homes quickly and seamlessly.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="bi bi-globe2"></i></div>
+          <h3>Market Analysis</h3>
+          <p>
+            We help investors make informed decisions with real-time data by
+            delivering comprehensive local market insights, accurate pricing
+            strategies, and trend evaluations.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="bi bi-shield-check"></i></div>
+          <h3>Legal Support</h3>
+          <p>
+            We help you protect your assets with expert oversight. We handle
+            contract drafting, deeds, and landlord-tenant compliance to
+            safeguard your interests.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <h3>Investment Advisory</h3>
+          <p>
+            We help you grow your wealth through strategic real estate. We
+            identify high-yield opportunities, tax advantages, and help you
+            build a profitable property portfolio.
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS SECTION -->
+<section id="agents" class="section-spacing">
+  <div class="container">
+    <div class="row justify-content-center mb-4 mb-lg-5">
+      <div class="col-lg-7 text-center reveal">
+        <h2 class="section-title">Our Agents</h2>
+        <p class="section-subtitle">
+          Meet the people who make every property journey easier.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="agent-container reveal">
+          <div
+            class="agent-image"style="background-image: url('{% static 'Images/jemi.png' %}');">
+          </div>
+
+          <div class="agent-info">
+            <h3>Jemi Okene</h3>
+            <p class="mb-2">Lead Agent</p>
+
+            <p class="agent-detail">
+              <i class="bi bi-telephone-fill"></i> +234 816 609 7691
+            </p>
+
+            <p class="agent-detail">
+              <i class="bi bi-envelope-fill"></i> andrewidokorealestate@gmail.com
+            </p>
+
+            <div class="agent-links">
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-facebook"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="agent-container reveal">
+          <div
+            class="agent-image"style="background-image: url('{% static 'Images/mama.png' %}');">
+          </div>
+
+          <div class="agent-info">
+            <h3>Mama Emy</h3>
+            <p class="mb-2">Asset Manager</p>
+
+            <p class="agent-detail">
+              <i class="bi bi-telephone-fill"></i> +234 816 609 7691
+            </p>
+
+            <p class="agent-detail">
+              <i class="bi bi-envelope-fill"></i> andrewidokorealestate@gmail.com
+            </p>
+
+            <div class="agent-links">
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-facebook"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="agent-container reveal">
+          <div
+            class="agent-image"style="background-image: url('{% static 'Images/miracle.png' %}');">
+          </div>
+
+          <div class="agent-info">
+            <h3>Miracle Okuku</h3>
+            <p class="mb-2">Investment Analyst</p>
+
+            <p class="agent-detail">
+              <i class="bi bi-telephone-fill"></i> +234 816 609 7691
+            </p>
+
+            <p class="agent-detail">
+              <i class="bi bi-envelope-fill"></i> andrewidokorealestate@gmail.com
+            </p>
+
+            <div class="agent-links">
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-facebook"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://wa.me/2348166097691" target="_blank"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section id="testimonials" class="section-spacing bg-soft">
+  <div class="container">
+    <div class="row justify-content-center mb-4 mb-lg-5">
+      <div class="col-lg-7 text-center reveal">
+        <h2 class="section-title">Testimonials</h2>
+        <p class="section-subtitle">
+          What our clients say about working with us.
+        </p>
+      </div>
+    </div>
+
+    <div class="testimonial-shell reveal">
+      <div
+        id="testimonialTrack"
+        class="testimonial-track"
+        aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
